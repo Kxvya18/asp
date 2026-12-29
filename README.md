@@ -3,7 +3,7 @@
 [![ci](https://github.com/Kxvya18/asp/actions/workflows/ci.yml/badge.svg)](https://github.com/Kxvya18/asp/actions/workflows/ci.yml)
 [![PyPI](https://img.shields.io/pypi/v/asp-iam)](https://pypi.org/project/asp-iam/)
 [![Python](https://img.shields.io/pypi/pyversions/asp-iam)](https://pypi.org/project/asp-iam/)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](https://github.com/Kxvya18/asp/blob/main/LICENSE)
 
 Record the AWS calls your Python code, or your **AI agent**, actually makes, and get the
 **least-privilege IAM policy** for it.
@@ -60,10 +60,11 @@ def nightly_job(): ...
 Python call names aren't always permission names: `list_objects_v2` needs `s3:ListBucket`,
 `copy_object` needs `s3:GetObject` + `s3:PutObject`, CloudWatch calls need `cloudwatch:*`,
 Bedrock's `Converse` needs `bedrock:InvokeModel`. These exceptions live in one readable table,
-[`mappings.py`](src/asp/mappings.py). Found a missing one? Add a row and a test.
+[`mappings.py`](https://github.com/Kxvya18/asp/blob/main/src/asp/mappings.py). Found a missing one? Add a row and a test.
 
 ## AI agents: give them only what they use
-[`examples/ai_agent.py`](examples/ai_agent.py) gives an agent three AWS tools (list, read, write
+[`examples/ai_agent.py`](https://github.com/Kxvya18/asp/blob/main/examples/ai_agent.py)
+gives an agent three AWS tools (list, read, write
 files) and the task *"summarise the October report and save it to the archive"*. Recorded with asp:
 
 ```
@@ -75,7 +76,11 @@ The agent needed only this:
 Instead of broad S3 access "to be safe", the agent gets exactly this. If it is ever misled (for
 example by instructions hidden in a file it reads), it cannot delete data or touch other buckets.
 
+The `asp-iam` wheel doesn't include `examples/`. Clone [the repository](https://github.com/Kxvya18/asp)
+and run these commands from the repository root.
+
 ```bash
+pip install -e . "moto[s3]>=5"
 python examples/ai_agent.py            # scripted stand-in, no API key, fake AWS
 python examples/ai_agent.py --claude   # real Claude drives the agent (pip install anthropic)
 python examples/ai_agent.py --attack   # + a prompt injection, stopped by enforce (below)
@@ -145,9 +150,10 @@ the calls (useful after creating test data). The endpoint only reads each signed
 the signature, operation from botocore's own API descriptions) and passes it on to moto, so the policy
 is the same one `record()` writes for the same calls. It is a test endpoint, not a proxy to real AWS.
 
-![asp live view recording a Java backend](examples/java-backend/asp-live.png)
+![asp live view recording a Java backend](https://raw.githubusercontent.com/Kxvya18/asp/main/examples/java-backend/asp-live.png)
 
-[`examples/java-backend`](examples/java-backend) is a small Java service (AWS SDK for Java v2, no asp code
+[`examples/java-backend`](https://github.com/Kxvya18/asp/tree/main/examples/java-backend)
+is a small Java service (AWS SDK for Java v2, no asp code
 in it). `./run.sh` starts `asp serve`, calls the service's endpoints and prints its policy; CI runs it on
 every change.
 
@@ -190,7 +196,7 @@ Roadmap:
 
 ## Contributing
 Found an AWS call that gets the wrong permission name? Add one row to
-[`mappings.py`](src/asp/mappings.py) plus a test, and open a PR. Issues labelled
+[`mappings.py`](https://github.com/Kxvya18/asp/blob/main/src/asp/mappings.py) plus a test, and open a PR. Issues labelled
 **good first issue** are a good place to start.
 
 ## License
